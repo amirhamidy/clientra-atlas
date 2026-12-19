@@ -1,0 +1,172 @@
+.workspace {
+  --rail: clamp(240px, 18vw, 280px);
+  --gutter: clamp(22px, 3vw, 56px);
+  --gap: clamp(16px, 1.45vw, 24px);
+  --top-height: 76px;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.skip {
+  position: fixed; inset: 8px 12px auto auto; z-index: 6;
+  transform: translateY(-130%); padding: 10px 18px; border-radius: 10px;
+  background: var(--accent); color: white;
+}
+.skip:focus { transform: none }
+.stage { min-width: 0 }
+#content {
+  width: 100%; max-width: 1560px; margin-inline: auto; outline: none;
+  padding: clamp(22px, 2.2vw, 36px) var(--gutter) 64px;
+  scroll-margin-top: var(--top-height);
+}
+#content :focus-visible { scroll-margin-block: calc(var(--top-height) + 8px) }
+.page-head { align-items: flex-end; flex-wrap: wrap; row-gap: 14px; margin-bottom: var(--gap) }
+.page-head h1 { margin-top: 3px }
+.page-head .eyebrow { font-size: 13px; color: var(--gray) }
+
+/* The sidebar and the mobile dialog use the same navigation tree. */
+.sidebar {
+  position: sticky; top: 0; height: 100dvh; min-height: 0;
+  display: flex; flex-direction: column;
+  background: var(--paper); border-inline-end: 1px solid var(--border);
+}
+.brand {
+  flex: none; display: flex; align-items: center; min-height: var(--top-height);
+  padding-inline: 26px; border-bottom: 1px solid var(--border);
+}
+.brand:focus-visible { outline-offset: -4px }
+.main-menu {
+  min-height: 0; flex: 1 1 auto; padding: 18px 14px;
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.main-menu > * + * { margin-top: 4px }
+.main-menu a, .main-menu summary, .account, .jump, .matches a {
+  display: flex; align-items: center; gap: 12px;
+}
+.main-menu a, .main-menu summary {
+  min-height: 48px; padding: 9px 14px; border-radius: 12px;
+  font-weight: 560; cursor: pointer; line-height: 1.65; overflow-wrap: anywhere;
+}
+.main-menu summary { list-style: none; user-select: none; transition: background-color .15s, color .15s }
+.main-menu summary::-webkit-details-marker { display: none }
+.main-menu svg { color: var(--gray) }
+.main-menu summary > svg:last-child { margin-inline-start: auto; transition: transform .18s }
+.main-menu details[open] > summary > svg:last-child { transform: rotate(180deg) }
+.main-menu details[open] > summary { font-weight: 700 }
+.main-menu details:has([aria-current]) > summary, .main-menu details[open] > summary svg { color: var(--blue) }
+.main-menu details > div {
+  margin: 5px 0 9px; margin-inline-start: 23px; padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--border);
+}
+.main-menu details a { font-size: 14px; font-weight: 490; gap: 9px; padding-inline: 10px; min-height: 44px }
+.main-menu details a svg { width: 18px; height: 18px }
+.main-menu a:hover, .main-menu summary:hover, .account:hover, .matches a:hover { background: var(--soft); color: var(--blue) }
+.main-menu a[aria-current] { color: var(--blue); background: var(--tint); font-weight: 710; box-shadow: inset -3px 0 var(--blue) }
+.main-menu a[aria-current] svg, .main-menu :is(a, summary):hover svg { color: inherit }
+.account {
+  width: 100%; flex: none; text-align: start; border-top: 1px solid var(--border);
+  padding: 16px 20px; line-height: 1.65;
+}
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  flex-shrink: 0; color: var(--blue); background: var(--tint); font-size: 18px; font-weight: 720;
+}
+.account > span:nth-child(2), .top .org-name { min-width: 0 }
+.account bdi, .account small, .top .org-name bdi {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.account bdi { font-weight: 650 }
+.account svg { margin-inline-start: auto; color: var(--gray) }
+.account:hover svg, .account:hover small { color: var(--red) }
+.account:focus-visible { outline-offset: -4px }
+
+.top {
+  position: sticky; top: 0; z-index: 3; min-height: var(--top-height);
+  padding: 10px var(--gutter); background: var(--paper); border-bottom: 1px solid var(--border);
+}
+.top .org-name { font-weight: 650; font-size: 16px }
+.top .org-name svg { color: var(--blue) }
+.top .actions { flex-shrink: 0; flex-wrap: nowrap; gap: 6px }
+.jump {
+  min-height: 44px; padding: 6px 12px; gap: 9px; margin-inline-end: 6px;
+  border-radius: 12px; background: var(--soft); border: 1px solid var(--border);
+  font-size: 14px; color: var(--gray);
+}
+.jump:hover { color: var(--blue); border-color: var(--edge) }
+.jump kbd {
+  font: 12px/1.6 Arial,sans-serif; margin-inline: 0 28px; padding: 1px 6px;
+  background: var(--paper); border: 1px solid var(--border); border-radius: 6px;
+}
+
+/* Keep the search input stationary while the list scrolls or changes length. */
+.find-section {
+  display: flex; flex-direction: column; min-height: 0; height: min(450px, 58dvh);
+  padding: 18px var(--pad) 12px; gap: 12px; overflow-y: auto;
+}
+.find-input { position: relative; flex: none; display: flex; align-items: center }
+.find-input svg { position: absolute; inset-inline-start: 15px; pointer-events: none; color: var(--gray) }
+.find-input input[type=search] { padding-inline-start: 46px }
+.matches { overflow-y: auto; overscroll-behavior: contain; padding: 5px; margin: -5px }
+.matches a { min-height: 48px; padding: 9px 12px; border-radius: 11px; font-weight: 550; overflow-wrap: anywhere }
+.matches a span { display: flex; align-items: baseline; gap: 10px; min-width: 0 }
+.matches a + a { margin-top: 3px }
+.matches a > svg:first-child { color: var(--blue) }
+.matches a > svg:last-child { margin-inline-start: auto; color: var(--gray) }
+.matches a small { font-weight: 440; flex: none }
+.find-input:focus-within + .matches a:first-child, .matches a:focus-visible { background: var(--tint); color: var(--blue) }
+.mobile-menu { display: none }
+
+@media (max-width: 960px) {
+  .workspace {
+    --top-height: 66px; --dock-item: 59px;
+    --dock: calc(var(--dock-item) + 11px + env(safe-area-inset-bottom, 0px));
+    --gutter: clamp(12px, 3.5vw, 26px); display: block;
+  }
+  .sidebar { display: none }
+  #content { padding-top: 18px; padding-bottom: calc(var(--dock) + 24px) }
+  #content :is(input, select, textarea, button, a):focus { scroll-margin-block: calc(var(--top-height) + 8px) calc(var(--dock) + 12px) }
+  .mobile-menu {
+    position: fixed; z-index: 4; inset: auto 0 0; display: grid; grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr); padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px));
+    background: var(--paper); border-top: 1px solid var(--border); box-shadow: 0 -6px 20px #06193708;
+  }
+  .mobile-menu a, .mobile-menu button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: var(--dock-item); min-width: 0; border-radius: 13px; font-size: 13px; font-weight: 540; line-height: 1.55;
+    color: var(--gray); overflow-wrap: anywhere; text-align: center;
+  }
+  .mobile-menu :is([aria-current], :focus-visible) {
+    color: var(--blue); background: var(--tint); font-weight: 710;
+  }
+  .mobile-menu [aria-current] svg { stroke-width: 2.4 }
+}
+@media (max-width: 720px) {
+  .workspace { --gap: 14px; --top-height: 62px }
+  .top { gap: 6px; padding-block: 8px }
+  .top .org-name { font-size: 15px; gap: 7px }
+  .top .actions { gap: 2px }
+  .jump { background: transparent; border: none; padding: 0; width: 44px; margin: 0; justify-content: center }
+  .jump:hover { background: var(--tint) }
+  .jump span, .jump kbd { display: none }
+  .page-head { align-items: center }
+}
+@media (max-width: 480px) {
+  .top .theme-btn { padding-inline: 0; width: 44px }
+  .matches a { gap: 8px; font-size: 14px; padding-inline: 8px }
+  .matches a span, .matches a small { display: block }
+  .matches a small, .mobile-menu :is(a,button) { font-size: 12px }
+  .main-menu { padding: 12px }
+  .account { padding: 12px 16px }
+}
+@media (min-width: 540px) and (max-width: 960px) and (max-height: 480px) {
+  .workspace { --dock-item: 44px }
+  .mobile-menu a, .mobile-menu button { flex-direction: row; gap: 6px }
+  .mobile-menu svg { width: 18px; height: 18px }
+}
+@media (max-height: 480px) {
+  .workspace { --top-height: 56px }
+  .top { padding-block: 5px }
+  .main-menu { padding-block: 8px }
+  .account { padding-block: 8px }
+  .find-section { padding-block: 10px; gap: 8px; height: 70dvh }
+}

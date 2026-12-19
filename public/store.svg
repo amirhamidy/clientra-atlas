@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 410" fill="none">
+  <defs>
+    <linearGradient id="ice" x2=".45" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#badbff"/></linearGradient>
+    <linearGradient id="glass" x2=".64" y2="1"><stop stop-color="#7be1ff"/><stop offset="1" stop-color="#3984fc"/></linearGradient>
+    <linearGradient id="blue" x2=".2" y2="1"><stop stop-color="#60b8ff"/><stop offset="1" stop-color="#1559ec"/></linearGradient>
+    <linearGradient id="deep" x2=".8" y2="1"><stop stop-color="#1457d9"/><stop offset="1" stop-color="#072a9e"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="2" dy="15" stdDeviation="12" flood-color="#051e89" flood-opacity=".4"/></filter>
+  </defs>
+  <g stroke="#b3ddff" stroke-opacity=".27"><circle cx="270" cy="208" r="180"/><circle cx="270" cy="208" r="152"/><path d="M20 201h500M270 6v396" stroke-dasharray="4 8"/></g>
+  <ellipse cx="270" cy="339" rx="203" ry="27" fill="#012887" opacity=".22"/>
+  <g filter="url(#shadow)">
+    <rect x="107" y="309" width="318" height="24" rx="12" fill="#76aafa"/><rect x="107" y="305" width="318" height="18" rx="9" fill="url(#ice)"/>
+    <rect x="129" y="147" width="270" height="161" rx="6" fill="url(#ice)"/>
+    <rect x="150" y="192" width="126" height="95" rx="12" fill="url(#deep)"/>
+    <rect x="156" y="199" width="114" height="83" rx="8" fill="url(#glass)"/>
+    <path d="M156 255l52-56h23l-75 79zm31 27 77-83h-13l-76 83z" fill="white" opacity=".28"/>
+    <rect x="142" y="275" width="140" height="15" rx="7" fill="white"/>
+    <path d="M295 307V204q0-12 12-12h57q12 0 12 12v103" fill="url(#deep)"/>
+    <rect x="304" y="201" width="63" height="66" rx="6" fill="url(#glass)"/><circle cx="312" cy="283" r="5" fill="white"/>
+    <rect x="135" y="75" width="258" height="29" rx="13" fill="url(#ice)"/>
+    <g filter="url(#shadow)">
+      <path d="M138 91h252l32 52H106z" fill="url(#blue)"/>
+      <path d="M174 91h36l-14 52h-45zM246 91h36l5 52h-46zM318 91h36l23 52h-45z" fill="url(#ice)"/>
+      <path d="M106 143h45v8a22.5 22.5 0 0 1-45 0zm90 0h45v8a22.5 22.5 0 0 1-45 0zm91 0h45v8a22.5 22.5 0 0 1-45 0zm90 0h45v8a22.5 22.5 0 0 1-45 0z" fill="url(#deep)"/>
+      <path d="M151 143h45v8a22.5 22.5 0 0 1-45 0zm90 0h46v8a23 23 0 0 1-46 0zm91 0h45v8a22.5 22.5 0 0 1-45 0z" fill="url(#ice)"/>
+    </g>
+  </g>
+  <g filter="url(#shadow)" transform="translate(68 264) rotate(-9)">
+    <rect width="91" height="76" rx="14" fill="url(#blue)" stroke="#92d7ff" stroke-width="2"/>
+    <path d="M0 20h91" stroke="#94cbff" stroke-width="3"/><path d="M34 0h23v37L46 31l-12 6z" fill="url(#ice)"/>
+    <path d="M15 60h19" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(430 71) rotate(10)" filter="url(#shadow)">
+    <rect x="-39" y="-39" width="78" height="78" rx="24" fill="url(#ice)" stroke="white" stroke-width="2"/>
+    <circle r="24" fill="url(#blue)"/><path d="M-11 0l8 8L12-8" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  </g>
+  <g stroke="#96dcff" stroke-linecap="round" stroke-width="4"><path d="M71 135h20m-10-10v20m363 105h25m-12-13v25M169 40h13m-6-7v14"/></g>
+  <circle cx="65" cy="196" r="5" fill="white"/><circle cx="455" cy="187" r="7" fill="#9ae8ff"/>
+</svg>

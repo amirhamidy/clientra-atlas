@@ -1,0 +1,211 @@
+/* Measure the space left after the sidebar, not the full viewport. */
+.records { container: records / inline-size; min-width: 0 }
+.records .page-head { margin-bottom: var(--gap) }
+.records .page-head h1 { display: flex; align-items: center; gap: 12px }
+.records .page-head h1 svg {
+  width: 46px; height: 46px; padding: 11px; border-radius: 14px;
+  background: var(--tint); color: var(--blue);
+}
+.records .page-head .actions:empty { display: none }
+.records .page-head .btn { white-space: normal }
+.choose-user, .list-summary, .list-card, .records > .empty {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--paper); box-shadow: var(--shade);
+}
+.choose-user, .list-summary, .records > .problem { margin-bottom: var(--gap) }
+.choose-user {
+  display: grid; grid-template-columns: auto minmax(0, 380px); justify-content: start;
+  align-items: baseline; gap: 12px; padding: var(--inset);
+}
+.list-summary {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+  gap: 12px; padding: var(--inset); overflow-wrap: anywhere;
+}
+.list-summary h2 { grid-column: 1 / -1; font-size: 16px }
+.list-summary > div { padding: 12px 16px; border-radius: 13px; background: var(--soft) }
+.list-summary strong {
+  display: block; font-size: 23px; line-height: 1.55; font-variant-numeric: tabular-nums;
+}
+.list-summary strong > span:not(.badge) { font-size: 14px }
+.list-card {
+  --list-pad: clamp(14px, 2.5cqi, 26px);
+  scroll-margin-block-start: calc(var(--top-height) + 12px);
+}
+
+/* Search and filter controls */
+.list-tools { padding: var(--list-pad) var(--list-pad) 0 }
+.list-controls, .list-search, .quick-filter, .filter-chips { display: flex; align-items: center; gap: 10px }
+.list-search { position: relative; min-width: 0; flex: 1 1 auto }
+.list-search > svg, .list-search .icon { position: absolute; color: var(--gray) }
+.list-search > svg { inset-inline-start: 15px; pointer-events: none }
+.list-search .icon { inset-inline-end: 3px }
+.list-search input[type=search] {
+  appearance: none; padding-inline-start: 46px; min-height: 50px;
+  border-color: var(--border); border-radius: 13px; background: var(--soft);
+}
+.list-search input:not(:placeholder-shown) { padding-inline-end: 50px }
+.list-search input::-webkit-search-cancel-button { display: none }
+.list-search input[type=search]:focus { border-color: var(--blue); background: var(--paper) }
+.list-search:focus-within > svg { color: var(--blue) }
+.list-tools > small { display: block; margin-top: 6px }
+.filter-trigger { min-height: 50px; border-radius: 13px }
+.filter-trigger.chosen { border-color: var(--blue) }
+.filter-trigger > span {
+  display: grid; place-items: center; min-width: 23px; height: 23px; padding-inline: 5px;
+  font-size: 13px; border-radius: 20px; color: white; background: var(--accent);
+}
+.quick-filter, .filter-chips { flex-wrap: wrap; gap: 8px; margin-top: 14px }
+.quick-filter button, .filter-chips button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 6px;
+  min-height: 40px; max-width: 100%; padding: 6px 14px; border: 1px solid var(--border);
+  border-radius: 24px; font-weight: 540; font-size: 14px; color: var(--gray); overflow-wrap: anywhere;
+}
+.quick-filter button:hover { color: var(--blue); border-color: var(--blue) }
+.quick-filter button[aria-pressed=true] {
+  font-weight: 670; background: var(--tint); color: var(--blue); border-color: var(--blue);
+}
+.filter-chips button { background: var(--soft); color: var(--ink); font-size: 13px }
+.filter-chips button svg { color: var(--gray) }
+.filter-chips .reset-filters { background: transparent; border-color: transparent; color: var(--blue) }
+.filter-chips button:hover, .filter-chips button:hover svg { background: var(--rose); color: var(--red) }
+.filter-form > .sheet-actions .plain { margin-inline-start: auto }
+.filter-form .input-like[aria-expanded=true] { border-color: var(--blue) }
+
+/* Count, refresh, loading and recovery stay in the same panel. */
+.result-bar, .list-pager { color: var(--gray); font-size: 14px; font-variant-numeric: tabular-nums }
+.result-bar { padding: 6px var(--list-pad); min-height: 56px }
+.result-bar .btn { color: var(--blue); padding-inline: 9px; margin-inline-end: -9px; font-size: 13px }
+.list-card > :is(.loading, .empty, .list-failure) { min-height: 240px; border-top: 1px solid var(--border) }
+.list-card > .empty .btn { white-space: normal }
+.list-failure { display: grid; align-content: center; gap: 14px; padding: var(--list-pad) }
+.list-failure > .btn { justify-self: center }
+
+/* On wide lists only the table scrolls. Keep the details control within reach. */
+.record-scroll { overflow-x: auto; overscroll-behavior-inline: contain; scroll-padding-inline-end: 116px }
+.record-scroll:last-child { border-end-start-radius: inherit; border-end-end-radius: inherit }
+.record-scroll:focus-visible { outline-offset: -3px }
+.record-table {
+  width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px;
+  line-height: 1.8; font-variant-numeric: tabular-nums;
+}
+.record-table :is(th, td) { padding: 10px clamp(10px, 1.3cqi, 20px); text-align: start; vertical-align: middle }
+.record-table :is(th, td):where(:first-child) { padding-inline-start: var(--list-pad) }
+.record-table th {
+  color: var(--gray); font-weight: 650; font-size: 13px; white-space: nowrap;
+  background: var(--soft); border-block: 1px solid var(--border); height: 48px;
+}
+.record-table tbody tr { background: var(--paper); cursor: pointer; transition: background-color .15s }
+.record-table tbody tr:focus-within { background: var(--soft) }
+.record-table tbody tr + tr td { border-top: 1px solid var(--border) }
+.record-table td { height: 66px; white-space: nowrap }
+.record-table .record-main { font-weight: 680; font-size: 15px }
+.record-table .cell-label { display: none }
+.record-table .cell-value { display: block }
+.record-table :is(.record-main, .record-data) .cell-value {
+  max-width: 32ch; white-space: normal; overflow-wrap: anywhere;
+}
+.record-table :is([data-field=phone_number], [data-field=price], [data-field=total_price], [data-field=id], [data-field$='_at'], [data-field$='_date']) .cell-value {
+  white-space: nowrap; max-width: none;
+}
+.record-table [data-field=note] .cell-value {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.record-table .badge { max-width: 100%; font-size: 13px; font-weight: 580; white-space: normal }
+.record-table .badge::before { flex: none }
+.record-table .file [role=img] { width: 46px; height: 46px; border-color: var(--border) }
+.record-table [data-field=avatar] [role=img] { border-radius: 50% }
+.record-table .record-action {
+  position: sticky; inset-inline-end: 0; width: 1%; padding-inline: 9px var(--list-pad);
+  border-inline-start: 1px solid var(--border); text-align: center;
+}
+.record-table td.record-action { background: inherit }
+.record-action .btn { color: var(--blue); padding-inline: 10px; gap: 5px; margin-inline: auto }
+@media (hover: hover) {
+  .record-table tbody tr:hover { background: var(--soft) }
+  .record-table tbody tr:hover .btn { background: var(--tint) }
+}
+.list-pager { flex-wrap: wrap; padding: 14px var(--list-pad); border-top: 1px solid var(--border) }
+.list-pager label { display: flex; align-items: center; gap: 10px }
+.list-pager select { width: auto; min-width: 72px; min-height: 44px; padding: 6px 10px; color: var(--ink) }
+.list-pager .actions { gap: 14px; color: var(--ink) }
+.list-pager .btn { padding-inline: 12px; gap: 5px }
+.list-pager .btn:disabled { background: var(--soft); color: var(--gray) }
+
+/* Retain the table headers for screen readers. The visible labels reuse their captions. */
+@container records (max-width: 720px) {
+  .records .page-head { gap: 10px }
+  .records .page-head h1 { gap: 8px }
+  .records .page-head h1 svg { width: 40px; height: 40px; padding: 9px; border-radius: 12px }
+  .quick-filter button, .filter-chips button { min-height: 44px; padding-inline: 11px; font-size: 13px }
+  .record-scroll { overflow: visible; scroll-padding-inline-end: 0 }
+  .record-table { display: block }
+  .record-table thead {
+    position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%);
+  }
+  .record-table tbody {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+    padding: 12px; background: var(--base); border-top: 1px solid var(--border);
+  }
+  .record-scroll:last-child tbody {
+    border-end-start-radius: var(--radius); border-end-end-radius: var(--radius);
+  }
+  .record-table tbody tr {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+    padding: 12px 14px 7px; border: 1px solid var(--border); border-radius: 15px; box-shadow: var(--shade);
+  }
+  .record-table tbody tr:focus-within { border-color: var(--blue) }
+  .record-table tbody tr td {
+    min-width: 0; height: auto; padding: 0; white-space: normal; overflow-wrap: anywhere;
+  }
+  .record-table tbody tr + tr td { border-top: 0 }
+  .record-table tbody .record-photo { grid-area: 1 / 1; margin-inline-end: 10px; max-width: 50px }
+  .record-table tbody .record-main { grid-area: 1 / 2; margin-inline-end: 8px; font-size: 16px }
+  .record-table tbody .record-action {
+    grid-area: 1 / 3; position: static; width: auto; padding: 0; border: 0;
+  }
+  .record-action .btn { background: var(--tint); padding-inline: 9px; font-size: 13px }
+  .record-table tbody tr .record-data {
+    grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; padding-block: 11px 6px; margin-top: 12px; border-top: 1px solid var(--border);
+  }
+  .record-table tbody tr .record-data ~ .record-data { padding-top: 6px; margin-top: 0; border-top: 0 }
+  .record-table .record-data .cell-label, .record-table .record-main .cell-label {
+    display: block; color: var(--gray); font-size: 13px; font-weight: 470;
+  }
+  .record-table .record-data .cell-label { flex: none; max-width: 44% }
+  .record-table tbody td[data-field] .cell-value { min-width: 0; max-width: 100%; white-space: normal }
+  .record-table .record-data .cell-value { text-align: end }
+  .list-pager { gap: 12px; font-size: 13px }
+  .list-pager .btn { min-height: 44px; padding-inline: 10px; font-size: 13px }
+}
+@container records (max-width: 540px) {
+  .choose-user { grid-template-columns: minmax(0, 1fr); gap: 6px }
+  .records .page-head .actions { flex: 1 1 auto; justify-content: flex-end; gap: 6px }
+  .records .page-head .btn { padding-inline: 10px; font-size: 13px }
+  .records .page-head .btn:not(:only-child) { flex: 1 1 auto }
+  .list-summary { gap: 8px; padding: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .list-summary > div { padding: 9px 12px }
+  .list-summary > div:last-child:nth-child(even) { grid-column: 1 / -1 }
+  .list-summary strong { font-size: 21px }
+  .list-controls, .quick-filter, .filter-chips { gap: 6px }
+  .filter-trigger { padding-inline: 10px; gap: 5px }
+  .list-search > svg { inset-inline-start: 10px }
+  .list-search input[type=search] { padding-inline-start: 37px }
+  .result-bar { font-size: 13px }
+  .list-pager label, .list-pager .actions { width: 100%; justify-content: space-between; gap: 6px }
+  .list-pager [aria-current] { flex: 1; text-align: center }
+}
+@container records (max-width: 365px) {
+  .list-controls { flex-wrap: wrap }
+  .list-search, .filter-trigger { flex-basis: 100% }
+  .filter-trigger { min-height: 44px }
+  .quick-filter button { flex: 1 1 auto; padding-inline: 8px }
+  .record-table tbody { padding: 8px }
+  .record-table tbody tr { padding-inline: 10px }
+  .record-action .btn, .list-pager .btn { padding-inline: 7px; gap: 3px }
+  .record-table .record-main .cell-label { font-size: 12px }
+}
+@media (max-width: 580px) {
+  .filter-form > .sheet-actions .btn { flex: 1 1 auto }
+  .filter-form > .sheet-actions .plain { flex-basis: 100% }
+}

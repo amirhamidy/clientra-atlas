@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clientra | راهنمای راه‌اندازی فرانت‌اند
 
-## Getting Started
+این سورس یک پروژهٔ Next.js با App Router، TypeScript، React Query و Tailwind CSS است. رابط کاربری فارسی و راست‌به‌چپ است. بک‌اند در این بسته نیست. مرورگر به مسیر داخلی هم‌مبدأ Next.js درخواست می‌فرستد و سرور Next.js با API کلاینترا ارتباط می‌گیرد. خروجی استاتیک به‌تنهایی کافی نیست.
 
-First, run the development server:
+**نکتهٔ مهم:** نشانی پیش‌فرض API به محیط عملیاتی وصل می‌شود. فقط از حساب‌های آزمایشی مجاز سازمان `clientra-test` استفاده کنید. ایجاد سفارش، تغییر مجوز، تغییر وضعیت سبد یا ثبت ورود و خروج کالا ممکن است داده‌های واقعی را تغییر دهد. داده یا حساب نمایشی در این پروژه تعبیه نشده است.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+## اجرای محلی
+
+Node.js نسخهٔ ۲۴ و pnpm نسخهٔ `12.5.1` پیشنهاد می‌شوند. نسخهٔ مدیر بسته در `package.json` ثبت شده است. پس از استخراج ZIP، در ترمینال از پوشهٔ والد اجرا کنید:
+
+```sh
+cd clientra
+cp .env.example .env.local
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+در PowerShell برای کپی تنظیمات از `Copy-Item .env.example .env.local` استفاده کنید. سپس [localhost:3000](http://localhost:3000) را باز کنید. اگر پورت عوض شد از نشانی نمایش‌داده‌شده در ترمینال استفاده کنید. در صورت خطای مبدأ، `APP_ORIGIN` را دقیقاً برابر مبدأ مرورگر قرار دهید و سرور را دوباره راه بیندازید.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+وابستگی‌ها و فایل قفل تولیدشده از نصب داخل بسته نیستند. بعد از نصب موفق، `pnpm-lock.yaml` را در مخزن پروژه نگه دارید. فایل `next-env.d.ts` را خود Next.js هنگام اجرا می‌سازد.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+ابتدا مشخصات سازمان `clientra-test` و سپس مشخصات کارمند همان سازمان را وارد کنید. این اطلاعات را از مدیر پلتفرم بگیرید و در فایل تنظیمات یا کد قرار ندهید. سرور پس از ورود سازمان، مقدار `organization.slug` را از پاسخ درگاه بررسی می‌کند و برای سازمان دیگری نشست نمی‌سازد. تب‌های یک پروفایل مرورگر کوکی مشترک دارند؛ برای تغییر کارمند از منوی حساب خارج شوید.
 
-## Learn More
+## تنظیمات سمت سرور
 
-To learn more about Next.js, take a look at the following resources:
+- `CLIENTRA_URL`: تنها درگاه مجاز `https://api.clientraplatform.ir` است. اگر متغیر را تنظیم نکنید، همین نشانی استفاده می‌شود. سرور نشانی دیگری، از جمله پنل مدیریت یا سرویس داخلی، را نمی‌پذیرد و تغییر مسیرهای HTTP را دنبال نمی‌کند.
+- `APP_ORIGIN`: در استقرار الزامی است. نمونه: `https://app.clientraplatform.ir`، بدون اسلش پایانی. در توسعه به‌صورت پیش‌فرض از نشانی درخواست به Next.js استفاده می‌شود.
+- `REDIS_URL`: در استقرار الزامی است. از یک Redis خصوصی با پشتیبانی از `KEEPTTL` و `EVAL`، ترجیحاً با TLS و نشانی `rediss://`، استفاده کنید. همهٔ نمونه‌های سرور یک محیط باید به همان ذخیره‌ساز دسترسی داشته باشند. برای هر محیط بانک مجزا در نظر بگیرید. در توسعهٔ تک‌پردازه، بدون Redis نشست در حافظه است و با راه‌اندازی مجدد از بین می‌رود.
+- `CLIENTRA_PERMISSIONS`: یک شیء JSON تک‌خطی که کلیدهایش عین عملیات `src/server/registry.json` و مقادیرش کد مجوزهای فعال بک‌اند هستند. مثال زیر فقط الگو است؛ مقدار `REPLACE_WITH_BACKEND_CODE` را باید با کد واقعی جایگزین کنید.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```dotenv
+CLIENTRA_PERMISSIONS={"GET /orders/api/v1/":"REPLACE_WITH_BACKEND_CODE"}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `STRICT_PERMISSIONS=1`: هر عملیات بدون نگاشت مسدود می‌شود؛ بنابراین پیش از فعال‌سازی، کدهای واقعی را از مدیر بک‌اند بگیرید. برای `GET`، `PATCH` و `PUT` یک مسیر، کلیدهای جداگانه تعریف کنید. عملیات دارای نگاشت فقط با مجوز فعال متناظر در دسترس است. در حالت پیش‌فرض، برای عملیات بدون نگاشت، ماژول و پیشوند مسیر بررسی می‌شوند و تصمیم نهایی با بک‌اند است. پس از تغییر نگاشت یا مجوزها دوباره وارد شوید. بک‌اند باید مجوزها و مالکیت داده را در هر درخواست بررسی کند.
 
-## Deploy on Vercel
+این متغیرها را با پیشوند `NEXT_PUBLIC_` تعریف نکنید. احراز هویت عملیاتی به HTTPS و کوکی `Secure` نیاز دارد. در پراکسی معکوس، هدر `Origin` را حفظ کنید، کش `/api/desk/*` را غیرفعال کنید، محدودیت نرخ ورود و سقف واقعی بدنهٔ درخواست ۶ MiB قرار دهید و اطلاعات ورود، بدنه و کوکی‌ها را در لاگ ذخیره نکنید. سقف هر فایل در برنامه ۵ MiB است.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## مسیرهای صفحه‌ها
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+هر بخش یک فایل مستقل `src/app/<section>/page.tsx` و عنوان مرورگر خودش را دارد. `src/app/layout.tsx` نشست، منو و کش React Query را بین صفحه‌ها نگه می‌دارد. ورود مستقیم به هر نشانی در صورت نیاز ابتدا فرم ورود را نشان می‌دهد. پس از ورود، نمایش فهرست و فرم بر مبنای مجوزهای حساب انجام می‌شود. مسیردهی صفحه‌ها جایگزین کنترل دسترسی سمت سرور نیست.
+
+- نمای کلی: `/`
+- فروش: `/orders`، `/carts`، `/menu`، `/availability`، `/categories`، `/images` و `/ingredients`
+- انبار: `/stocks`، `/alerts`، `/transactions`، `/receipts`، `/issues`، `/products`، `/product-categories` و `/warehouses`
+- مشتریان: `/customers`
+- مدیریت: `/users`، `/profiles`، `/permissions` و `/grants`
+
+برای ۱۳ فرم اصلی، مسیر مستقل `new/` وجود دارد؛ مثلاً `/customers/new` و `/orders/new`. این صفحه‌ها فهرست را در پس‌زمینه بارگیری نمی‌کنند. جزئیات، ویرایش و عملیات وابسته به رکورد یا کاربر انتخاب‌شده، مانند اعطای مجوز، در پنجرهٔ وسط صفحه نمایش داده می‌شوند. برای گردش کالا فرم ایجاد مستقیم وجود ندارد.
+
+در پنجرهٔ بررسی، «اصلاح اطلاعات» شما را بدون پاک شدن ورودی‌ها به فرم برمی‌گرداند. اگر فرم تغییر کرده باشد، هنگام انصراف یا رفتن به بخش دیگری از طریق منو یا جست‌وجو، برنامه دربارهٔ خروج بدون ذخیره سؤال می‌کند. پیش‌نویس فقط در حافظهٔ فرم است؛ با خروج از حساب، پایان نشست یا ترک قطعی صفحه از بین می‌رود. برای ذخیره، «تأیید و ثبت» را بزنید و پیام نتیجه را بخوانید.
+
+فیلترهای معتبر هر بخش در نشانی آن می‌مانند؛ نمونه: `/transactions?transaction_type=stock_in`، `/stocks?low_stock=true`، `/carts?order=12` و `/grants?user=12`. متن جست‌وجوی آزاد، شماره صفحه و محتوای فرم در نشانی ذخیره نمی‌شوند. پیوندهای قدیمی شناخته‌شده مثل `/#customers` و `/#stocks/low` در مرورگر به نشانی‌های جدید تبدیل می‌شوند.
+
+مسیرهای رابط کاربری را به Next.js بفرستید، نه مستقیماً به درگاه بک‌اند. برای نمونه، صفحهٔ `/transactions` از طریق `/api/desk/data` به عملیات `GET /warehouse/api/v1/process/stock-transactions/` متصل است. نیازی به تغییر مسیرهای API یا تنظیم rewrite به صفحهٔ اصلی نیست.
+
+## ساختار و توسعه
+
+- `src/features/session/`: ورود متوالی سازمان و کارمند، همگام‌سازی خروج میان تب‌ها و پاک‌سازی کش هنگام تغییر نشست.
+- `src/features/workspace/`: داشبورد، ناوبری با `next/link` و جست‌وجوی بخش‌ها و فرم‌های مجاز با `Ctrl+K` یا `⌘K`. با کلیدهای بالا و پایین بین نتایج حرکت کنید و با `Enter` نتیجه را باز کنید.
+- `src/features/catalog/`: برای افزودن بخش، عملیات و فیلدها را در کاتالوگ ماژول، نام مسیر را در `routes.ts` و عنوان‌های فارسی را در `src/shared/locale.ts` تعریف کنید. فایل `page.tsx` را مانند `src/app/customers/page.tsx` ایجاد کنید. برای فرم اصلی مستقل، ورودی `creatable` در `routes.ts` و فایل `new/page.tsx` را هم اضافه کنید.
+- `src/features/records/`: فهرست، صفحه‌بندی، فیلتر، نمایش جزئیات، انتخاب رکورد مرتبط، فرم و تبدیل مقادیر ورودی به بدنهٔ API. تاریخ با تقویم شمسی انتخاب می‌شود. برای فیلدهای تاریخ، مقدار ارسالی به API به شکل میلادی `YYYY-MM-DD` است.
+- `src/app/api/desk/[command]/route.ts`: بررسی مبدأ و محدودهٔ نشست و محدود کردن روش، مسیر، پارامترها و فیلدهای سطح اول درخواست به قرارداد. فرمان‌های داخلی عبارت‌اند از `state`، `organization`، `employee`، `data` و `logout`.
+- `src/server/gateway.ts` و `src/server/session.ts`: ارتباط با API، توکن‌ها، تمدید و ذخیره‌سازی نشست. شناسهٔ تصادفی نشست در کوکی `HttpOnly` قرار می‌گیرد؛ توکن‌های سازمان و کارمند در سمت سرور می‌مانند. عمر نشست از ورود سازمان حداکثر ۸ ساعت است. کلیدهای Redis این نسخه با `clientra:v2:` شروع می‌شوند. نشست‌های نسخهٔ قبلی پذیرفته نمی‌شوند و کاربران باید دوباره وارد شوند. خروج، نشست محلی سرور را حذف می‌کند و به معنی ابطال توکن‌ها روی سرویس صادرکننده نیست.
+- `src/styles/` و `public/`: استایل‌های روشن و تیره، ورود، داشبورد، فهرست‌ها، فرم‌ها، پنجره‌ها و تقویم، و تصویر `store.svg`. فونت وزیرمتن از بستهٔ `@fontsource-variable/vazirmatn` همراه برنامه ارائه می‌شود.
+
+## قرارداد API و حدود سازگاری
+
+نسخهٔ مبنا در `contracts/api.json` است. برای به‌روزرسانی، snapshot را با فایل OpenAPI مورد تأیید جایگزین کنید و `pnpm contracts` را اجرا کنید. این دستور آفلاین `src/shared/contract.d.ts` و `src/server/registry.json` را بازتولید می‌کند؛ صفحات، فرم‌ها و نگاشت مجوزها خودکار به‌روز نمی‌شوند. قبل از انتشار، تغییرات مسیرها و فیلدها را با کاتالوگ مقایسه کنید. همهٔ عملیات قرارداد لزوماً دکمه یا صفحهٔ مستقل ندارند.
+
+برای تغییر چند فیلد، «ویرایش» (`PATCH`) را انتخاب کنید تا فقط تغییرات ارسال شوند. «جایگزینی کامل» (`PUT`) در بخش‌های پشتیبانی‌شده فقط با مجوز مربوط و پس از تطبیق شناسهٔ جزئیات با رکورد انتخابی نمایش داده می‌شود. پیش از تأیید، کل فرم را مرور کنید؛ برای نمونه، خالی گذاشتن مشتری در جایگزینی سبد، مقدار `customer` را به `null` تغییر می‌دهد.
+
+- ورود سازمان: `POST /organizations/api/v1/authenticate/auth/token/` و سپس `GET /api/v1/platform/context/` برای نام، شناسهٔ متنی و ماژول‌های سازمان.
+- ورود کارمند: `POST /accounts/api/v1/auth/login/` با `X-Organization-Token`. در درخواست‌های کاری `Authorization: Bearer …` هم اضافه می‌شود.
+- مدل‌های ورود در OpenAPI پاسخ کامل توکن را توصیف نمی‌کنند. سرور `access` و `refresh` را در ریشهٔ پاسخ یا در `tokens`، `data` یا `data.tokens` می‌خواند. هنگام تمدید، اگر `refresh` جدیدی برنگردد، مقدار قبلی حفظ می‌شود.
+- پس از ورود، سرور `GET /accounts/api/v1/auth/me/` را فراخوانی می‌کند. شناسهٔ پروفایل لزوماً شناسهٔ حساب نیست. سرور فقط در صورت تعیین شناسهٔ حساب و فعال بودن مسیر مربوط، مجوزها را از `GET /access/api/v1/users/{user_id}/permissions/` می‌گیرد. ساختار پاسخ‌ها و کدهای دسترسی باید با حساب مجاز `clientra-test` تأیید شوند.
+- تمدید سازمان و کارمند جداگانه است. بعد از پاسخ ۴۰۱ مرتبط با توکن، فقط خواندن با `GET` می‌تواند یک بار تکرار شود. برای عملیات تغییر‌دهنده بعد از تمدید، پیام ۴۰۹ نمایش داده می‌شود؛ قبل از ارسال مجدد ابتدا نتیجه را در فهرست بررسی کنید. در خطای شبکه هم نتیجهٔ عملیات مالی یا انبار را از روی رکوردها پیگیری کنید.
+- رسید و حواله بدون فایل به‌صورت JSON و با فایل به‌صورت `multipart/form-data` ارسال می‌شوند؛ در حالت دوم `items` رشتهٔ JSON است. برای تصاویر و پروفایل نیز `FormData` استفاده می‌شود. تعیین boundary را به مرورگر و Node.js بسپارید.
+
+مرجع آنلاین: [Swagger کلاینترا](https://docs.clientraplatform.ir/). این بسته تحویل سورس است؛ تست، بیلد و تأیید عملی اتصال به حساب‌های بک‌اند انجام نشده‌اند.

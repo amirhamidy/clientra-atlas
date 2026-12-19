@@ -1,0 +1,165 @@
+.overview {
+  container: home / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.welcome {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-inline: clamp(18px, 3cqi, 42px) 4%; min-height: 124px;
+  color: white; border-radius: calc(var(--radius) + 4px);
+  background: radial-gradient(ellipse at 17% 10%, #65bbff80, transparent 52%),
+    linear-gradient(108deg, #176ff6, #0c4dcc 70%, #093ea8);
+}
+[data-theme=dark] .welcome {
+  background: radial-gradient(ellipse at 17% 10%, #167afa88, transparent 54%),
+    linear-gradient(108deg, #083888, #091f48 75%, #0b1b34);
+  box-shadow: inset 0 0 0 1px #65a5ff33;
+}
+.welcome > div:first-child { padding-block: 20px; min-width: 0; overflow-wrap: anywhere }
+.welcome h1 { margin-top: 7px; font-size: clamp(22px, 2.6cqi, 31px) }
+.today { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #ecf5ff }
+.welcome .store-art { flex: none; width: clamp(120px, 23cqi, 204px) }
+
+.quick-actions, .metrics, .digest, .home-links nav { display: grid; gap: var(--gap) }
+.quick-actions, .metrics { grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column }
+.quick-actions { gap: 12px }
+.quick-actions .btn {
+  min-height: 52px; padding: 10px 12px; white-space: normal;
+  border-radius: 14px; overflow-wrap: anywhere;
+}
+.quick-actions .subtle > svg:first-child, .home-links a > svg:first-child { color: var(--blue) }
+.quick-actions .subtle > svg:last-child:not(:first-child) { color: var(--gray) }
+.quick-actions .subtle:hover, .home-links a:hover { border-color: var(--edge); color: var(--blue) }
+.quick-actions .btn:only-child { justify-self: start; padding-inline: 24px }
+
+.metric, .recent, .distribution, .home-links a {
+  min-width: 0; background: var(--paper); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shade);
+}
+.metric { display: flex; flex-direction: column; transition: border-color .15s }
+.metric:is(:hover, :focus-within) { border-color: var(--blue) }
+.metric > a {
+  flex: 1 1 auto; display: grid; align-content: center; align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px;
+  padding: var(--inset); border-radius: inherit; overflow-wrap: anywhere;
+}
+.metric-icon {
+  display: grid; place-items: center; grid-row: 1 / 3;
+  width: 50px; height: 50px; border-radius: 16px;
+  background: var(--tint); color: var(--blue);
+}
+.metric-stocks .metric-icon { background: var(--sand); color: var(--amber) }
+.metric-alerts .metric-icon { background: var(--rose); color: var(--red) }
+.metric-label { color: var(--gray); font-size: 14px; font-weight: 530 }
+.metric strong { grid-column: 2; font-size: 29px; line-height: 1.45; font-variant-numeric: tabular-nums }
+.metric > a > svg { grid-column: 3; grid-row: 1 / 3; color: var(--gray) }
+.metric a:hover > svg { color: var(--blue) }
+.metric .problem { margin: 0 10px 10px }
+
+.digest { grid-template-columns: minmax(0, 1fr) }
+.recent, .distribution { display: flex; flex-direction: column; padding: 0 var(--inset) 10px }
+.digest > section > header { min-height: 70px; padding-block: 10px; border-bottom: 1px solid var(--border) }
+.digest header a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  white-space: nowrap; color: var(--blue); font-weight: 600; font-size: 14px;
+}
+.digest header a:hover { text-decoration: underline; text-underline-offset: 5px }
+.digest > section > :is(.empty, .loading) { flex: 1 1 auto }
+.digest > section > .problem { margin-block: 16px 6px }
+.order-list { container: orders / inline-size }
+.order-list button, .stock-link {
+  width: calc(100% + 16px); margin-inline: -8px; padding: 10px 8px;
+  text-align: start; align-items: center; gap: 10px; border-radius: 10px;
+}
+.order-list button {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 105px auto;
+  min-height: 72px; overflow-wrap: anywhere;
+}
+.order-list button + button, .stock-link + .stock-link { position: relative }
+.order-list button + button::before, .stock-link + .stock-link::before {
+  content: ''; position: absolute; inset: 0 8px auto; height: 1px; background: var(--border);
+}
+.order-label { display: flex; flex-direction: column }
+.order-label b { font-weight: 660 }
+.order-label span, .order-list time { font-size: 13px; color: var(--gray) }
+.order-state { grid-column: 3; justify-self: end; max-width: 100% }
+.order-state .badge { font-size: 13px; max-width: 100%; white-space: normal }
+.order-list button > svg, .stock-link > svg, .home-links a > svg:last-child { color: var(--gray) }
+.order-list button:hover, .stock-link:hover, .home-links a:hover { color: var(--blue); background: var(--soft) }
+.order-list button:hover > svg, .stock-link:hover > svg { color: var(--blue) }
+
+.stock-total, .stock-link, .stock-strip { display: flex; align-items: center }
+.stock-total { justify-content: space-between; gap: 12px; padding-top: 14px; color: var(--gray) }
+.stock-total strong { color: var(--ink); font-size: 24px; line-height: 1.55; overflow-wrap: anywhere }
+.stock-strip {
+  margin: 10px 0 14px; height: 13px; border-radius: 999px;
+  overflow: hidden; background: var(--soft); align-items: stretch;
+}
+.stock-strip > span { flex-basis: 0 }
+.distribution .available { background: var(--accent) }
+.distribution .low { background: #eea220 }
+.distribution .out { background: #e54762 }
+.distribution .unknown { background: #8d9db4 }
+.stock-link { min-height: 53px; font-weight: 510 }
+.stock-link i { width: 11px; height: 11px; border-radius: 4px; flex: none }
+.stock-link b { margin-inline-start: auto; font-size: 17px; overflow-wrap: anywhere }
+.distribution > small { margin-top: auto; padding: 12px 0 4px; overflow-wrap: anywhere }
+.home-links h2 { margin-bottom: 12px }
+.home-links nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 12px }
+.home-links a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; font-weight: 580 }
+.home-links a > svg:last-child { margin-inline-start: auto }
+
+/* Use available space, not the screen width: the sidebar can take up a full column. */
+@container home (min-width: 760px) {
+  .digest.split { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr) }
+}
+@container home (max-width: 849px) {
+  .quick-actions, .metrics { gap: 10px }
+  .quick-actions .btn { gap: 6px; padding-inline: 8px }
+  .metric > a { padding: 15px 12px; column-gap: 9px }
+  .metric-icon { width: 40px; height: 40px; border-radius: 12px }
+  .metric strong { font-size: 24px }
+}
+@container home (max-width: 689px) {
+  .welcome { min-height: 110px; padding-inline-end: 12px }
+  .quick-actions { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .quick-actions .btn:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: stretch }
+  .quick-actions .btn { min-height: 48px }
+  .metrics { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr) }
+  .metric > a { grid-template-columns: auto minmax(0, 1fr) auto auto; padding: 11px 14px; column-gap: 12px }
+  .metric-icon, .metric > a > svg { grid-area: auto }
+  .metric strong { grid-column: auto; max-width: 9ch; font-size: 21px }
+  .digest > section > header { min-height: 62px; padding-block: 8px }
+  .digest h2 { font-size: 17px }
+  .stock-link { min-height: 49px }
+}
+@container home (max-width: 415px) {
+  .welcome { gap: 4px; padding-inline: 14px 4px }
+  .welcome .store-art { width: 29cqi }
+  .today { font-size: 13px; gap: 5px }
+  .quick-actions .btn > svg:last-child:not(:first-child) { display: none }
+  .quick-actions, .metrics { gap: 8px }
+  .metric > a { column-gap: 8px; padding-inline: 10px }
+  .digest header a { font-size: 13px; gap: 4px }
+}
+@container home (max-width: 315px) {
+  .welcome .store-art { display: none }
+  .welcome { padding-inline: 16px }
+  .quick-actions { grid-template-columns: minmax(0, 1fr) }
+  .metric > a { grid-template-columns: auto minmax(0, 1fr) auto }
+  .metric > a > svg { display: none }
+}
+@container orders (max-width: 445px) {
+  .order-list button { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 8px }
+  .order-label { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px }
+  .order-list time { grid-area: 2 / 1 }
+  .order-state { grid-area: 1 / 2 / 3 / 3; max-width: 100px }
+  .order-list button > svg { grid-area: 1 / 3 / 3 / 4 }
+  .order-list button:not(:has(time)) .order-label { grid-row: 1 / 3 }
+}
+@container orders (max-width: 290px) {
+  .order-list button { grid-template-columns: minmax(0, 1fr) auto; column-gap: 4px }
+  .order-list button > svg { display: none }
+  .order-state .badge { font-size: 12px; padding-inline: 8px }
+}

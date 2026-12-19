@@ -1,0 +1,1246 @@
+{
+  "GET /access/api/v1/permissions/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /access/api/v1/users/{user_id}/permissions/": {
+    "query": [],
+    "formats": {}
+  },
+  "POST /access/api/v1/users/{user_id}/permissions/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "permission"
+      ],
+      "application/x-www-form-urlencoded": [
+        "permission"
+      ],
+      "multipart/form-data": [
+        "permission"
+      ]
+    }
+  },
+  "DELETE /access/api/v1/users/{user_id}/permissions/{permission_code}/": {
+    "query": [],
+    "formats": {}
+  },
+  "POST /accounts/api/v1/auth/change-password/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "user_id",
+        "new_password"
+      ],
+      "application/x-www-form-urlencoded": [
+        "user_id",
+        "new_password"
+      ],
+      "multipart/form-data": [
+        "user_id",
+        "new_password"
+      ]
+    }
+  },
+  "GET /accounts/api/v1/profile/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /accounts/api/v1/profile/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /accounts/api/v1/profile/{id}/patch/": {
+    "query": [],
+    "formats": {
+      "multipart/form-data": [
+        "full_name",
+        "avatar",
+        "email",
+        "birth_date"
+      ]
+    }
+  },
+  "PUT /accounts/api/v1/profile/{id}/update/": {
+    "query": [],
+    "formats": {
+      "multipart/form-data": [
+        "full_name",
+        "avatar",
+        "email",
+        "birth_date"
+      ]
+    }
+  },
+  "POST /accounts/api/v1/user/create/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "username",
+        "phone_number",
+        "password",
+        "type"
+      ],
+      "application/x-www-form-urlencoded": [
+        "username",
+        "phone_number",
+        "password",
+        "type"
+      ],
+      "multipart/form-data": [
+        "username",
+        "phone_number",
+        "password",
+        "type"
+      ]
+    }
+  },
+  "GET /accounts/api/v1/user/list/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /accounts/api/v1/user/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "DELETE /accounts/api/v1/user/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /accounts/api/v1/user/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "username",
+        "phone_number",
+        "type",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "username",
+        "phone_number",
+        "type",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "username",
+        "phone_number",
+        "type",
+        "is_active"
+      ]
+    }
+  },
+  "PUT /accounts/api/v1/user/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "username",
+        "phone_number",
+        "type",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "username",
+        "phone_number",
+        "type",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "username",
+        "phone_number",
+        "type",
+        "is_active"
+      ]
+    }
+  },
+  "GET /customers/api/v1/": {
+    "query": [
+      "search"
+    ],
+    "formats": {}
+  },
+  "POST /customers/api/v1/create/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ]
+    }
+  },
+  "GET /customers/api/v1/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "DELETE /customers/api/v1/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /customers/api/v1/{id}/partial-update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ]
+    }
+  },
+  "PUT /customers/api/v1/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "full_name",
+        "phone_number",
+        "birth_date",
+        "address",
+        "note",
+        "is_active"
+      ]
+    }
+  },
+  "GET /cart/api/v1/": {
+    "query": [
+      "confirmed_from",
+      "confirmed_to",
+      "created_from",
+      "created_to",
+      "customer",
+      "is_active",
+      "order",
+      "page",
+      "page_size",
+      "payment_type",
+      "search",
+      "status",
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "GET /cart/api/v1/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /cart/api/v1/{id}/partial-update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "customer",
+        "payment_type",
+        "note",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "customer",
+        "payment_type",
+        "note",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "customer",
+        "payment_type",
+        "note",
+        "is_active"
+      ]
+    }
+  },
+  "POST /cart/api/v1/{id}/status/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "status",
+        "warehouse"
+      ],
+      "application/x-www-form-urlencoded": [
+        "status",
+        "warehouse"
+      ],
+      "multipart/form-data": [
+        "status",
+        "warehouse"
+      ]
+    }
+  },
+  "PUT /cart/api/v1/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "customer",
+        "payment_type",
+        "note",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "customer",
+        "payment_type",
+        "note",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "customer",
+        "payment_type",
+        "note",
+        "is_active"
+      ]
+    }
+  },
+  "GET /menu/api/v1/categories/": {
+    "query": [
+      "is_active"
+    ],
+    "formats": {}
+  },
+  "POST /menu/api/v1/categories/create/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "sort_order",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "sort_order",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "name",
+        "sort_order",
+        "is_active"
+      ]
+    }
+  },
+  "GET /menu/api/v1/categories/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "DELETE /menu/api/v1/categories/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /menu/api/v1/categories/{id}/partial-update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "sort_order",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "sort_order",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "name",
+        "sort_order",
+        "is_active"
+      ]
+    }
+  },
+  "PUT /menu/api/v1/categories/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "sort_order",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "sort_order",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "name",
+        "sort_order",
+        "is_active"
+      ]
+    }
+  },
+  "GET /menu/api/v1/images/": {
+    "query": [
+      "menu_item"
+    ],
+    "formats": {}
+  },
+  "POST /menu/api/v1/images/create/": {
+    "query": [],
+    "formats": {
+      "multipart/form-data": [
+        "menu_item",
+        "image",
+        "order"
+      ]
+    }
+  },
+  "GET /menu/api/v1/images/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "DELETE /menu/api/v1/images/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /menu/api/v1/images/{id}/partial-update/": {
+    "query": [],
+    "formats": {
+      "multipart/form-data": [
+        "image",
+        "order"
+      ]
+    }
+  },
+  "PUT /menu/api/v1/images/{id}/update/": {
+    "query": [],
+    "formats": {
+      "multipart/form-data": [
+        "image",
+        "order"
+      ]
+    }
+  },
+  "GET /menu/api/v1/ingredients/": {
+    "query": [],
+    "formats": {}
+  },
+  "PUT /menu/api/v1/ingredients/items/{id}/replace/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "warehouse_id",
+        "components"
+      ],
+      "application/x-www-form-urlencoded": [
+        "warehouse_id",
+        "components"
+      ],
+      "multipart/form-data": [
+        "warehouse_id",
+        "components"
+      ]
+    }
+  },
+  "GET /menu/api/v1/ingredients/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /menu/api/v1/items/": {
+    "query": [
+      "category",
+      "is_active",
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "POST /menu/api/v1/items/create/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold",
+        "warehouse_id",
+        "components"
+      ],
+      "application/x-www-form-urlencoded": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold",
+        "warehouse_id",
+        "components"
+      ],
+      "multipart/form-data": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold",
+        "warehouse_id",
+        "components"
+      ]
+    }
+  },
+  "GET /menu/api/v1/items/{id}/": {
+    "query": [
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "DELETE /menu/api/v1/items/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /menu/api/v1/items/{id}/partial-update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold"
+      ],
+      "application/x-www-form-urlencoded": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold"
+      ],
+      "multipart/form-data": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold"
+      ]
+    }
+  },
+  "PUT /menu/api/v1/items/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold"
+      ],
+      "application/x-www-form-urlencoded": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold"
+      ],
+      "multipart/form-data": [
+        "category_id",
+        "item_type",
+        "name",
+        "description",
+        "price",
+        "discount_percent",
+        "vat_percent",
+        "is_active",
+        "low_stock_threshold"
+      ]
+    }
+  },
+  "GET /menu/api/v1/stock_status/": {
+    "query": [
+      "menu_item",
+      "status",
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "POST /menu/api/v1/stock_status/recompute/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "menu_item",
+        "warehouse"
+      ],
+      "application/x-www-form-urlencoded": [
+        "menu_item",
+        "warehouse"
+      ],
+      "multipart/form-data": [
+        "menu_item",
+        "warehouse"
+      ]
+    }
+  },
+  "GET /menu/api/v1/stock_status/summary/": {
+    "query": [
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "GET /menu/api/v1/stock_status/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /menu/api/v1/warehouse-catalog/warehouses/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /menu/api/v1/warehouse-catalog/warehouses/{warehouse_id}/products/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /orders/api/v1/": {
+    "query": [
+      "created_from",
+      "created_to",
+      "has_note",
+      "menu_item",
+      "page",
+      "page_size",
+      "search",
+      "status"
+    ],
+    "formats": {}
+  },
+  "POST /orders/api/v1/create/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "note",
+        "items"
+      ],
+      "application/x-www-form-urlencoded": [
+        "note",
+        "items"
+      ],
+      "multipart/form-data": [
+        "note",
+        "items"
+      ]
+    }
+  },
+  "GET /orders/api/v1/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "DELETE /orders/api/v1/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /orders/api/v1/{id}/partial-update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "note",
+        "items"
+      ],
+      "application/x-www-form-urlencoded": [
+        "note",
+        "items"
+      ],
+      "multipart/form-data": [
+        "note",
+        "items"
+      ]
+    }
+  },
+  "POST /orders/api/v1/{id}/status/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "status"
+      ],
+      "application/x-www-form-urlencoded": [
+        "status"
+      ],
+      "multipart/form-data": [
+        "status"
+      ]
+    }
+  },
+  "PUT /orders/api/v1/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "note",
+        "items"
+      ],
+      "application/x-www-form-urlencoded": [
+        "note",
+        "items"
+      ],
+      "multipart/form-data": [
+        "note",
+        "items"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/": {
+    "query": [],
+    "formats": {}
+  },
+  "POST /warehouse/api/v1/create/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "name",
+        "is_active"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/process/inventory-stocks/": {
+    "query": [
+      "low_stock",
+      "out_of_stock",
+      "page",
+      "page_size",
+      "product",
+      "search",
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "POST /warehouse/api/v1/process/inventory-stocks/initial/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "minimum_stock"
+      ],
+      "application/x-www-form-urlencoded": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "minimum_stock"
+      ],
+      "multipart/form-data": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "minimum_stock"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/process/inventory-stocks/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /warehouse/api/v1/process/inventory-stocks/{id}/minimum-stock/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "minimum_stock"
+      ],
+      "application/x-www-form-urlencoded": [
+        "minimum_stock"
+      ],
+      "multipart/form-data": [
+        "minimum_stock"
+      ]
+    }
+  },
+  "POST /warehouse/api/v1/process/stock-in/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "note"
+      ],
+      "application/x-www-form-urlencoded": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "note"
+      ],
+      "multipart/form-data": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "note"
+      ]
+    }
+  },
+  "POST /warehouse/api/v1/process/stock-out/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "reason",
+        "note"
+      ],
+      "application/x-www-form-urlencoded": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "reason",
+        "note"
+      ],
+      "multipart/form-data": [
+        "warehouse_id",
+        "product_id",
+        "quantity",
+        "reason",
+        "note"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/process/stock-transactions/": {
+    "query": [
+      "date_from",
+      "date_to",
+      "page",
+      "page_size",
+      "performed_by",
+      "product",
+      "search",
+      "stock_out_reason",
+      "transaction_type",
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "GET /warehouse/api/v1/process/stock-transactions/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /warehouse/api/v1/products/": {
+    "query": [
+      "category",
+      "is_active",
+      "page",
+      "page_size",
+      "search",
+      "unit_type"
+    ],
+    "formats": {}
+  },
+  "GET /warehouse/api/v1/products/categories/": {
+    "query": [
+      "page",
+      "page_size"
+    ],
+    "formats": {}
+  },
+  "POST /warehouse/api/v1/products/categories/create/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name"
+      ],
+      "multipart/form-data": [
+        "name"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/products/categories/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "DELETE /warehouse/api/v1/products/categories/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /warehouse/api/v1/products/categories/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name"
+      ],
+      "multipart/form-data": [
+        "name"
+      ]
+    }
+  },
+  "PUT /warehouse/api/v1/products/categories/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name"
+      ],
+      "multipart/form-data": [
+        "name"
+      ]
+    }
+  },
+  "POST /warehouse/api/v1/products/create-Init/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "price",
+        "category",
+        "unit_type"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "price",
+        "category",
+        "unit_type"
+      ],
+      "multipart/form-data": [
+        "name",
+        "price",
+        "category",
+        "unit_type"
+      ]
+    }
+  },
+  "POST /warehouse/api/v1/products/create/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ],
+      "multipart/form-data": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/products/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "DELETE /warehouse/api/v1/products/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /warehouse/api/v1/products/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ],
+      "multipart/form-data": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ]
+    }
+  },
+  "PUT /warehouse/api/v1/products/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ],
+      "multipart/form-data": [
+        "name",
+        "price",
+        "category",
+        "unit_type",
+        "is_active",
+        "dimension_unit_data",
+        "weight_unit_data",
+        "volume_unit_data",
+        "area_unit_data",
+        "count_unit_data"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/stock-alerts/": {
+    "query": [
+      "alert_type",
+      "product",
+      "status",
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "GET /warehouse/api/v1/stock-alerts/summary/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /warehouse/api/v1/stock-alerts/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "POST /warehouse/api/v1/stock-alerts/{id}/acknowledge/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /warehouse/api/v1/stock_ins/": {
+    "query": [
+      "date_from",
+      "date_to",
+      "page",
+      "page_size",
+      "performed_by",
+      "product",
+      "status",
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "POST /warehouse/api/v1/stock_ins/create/": {
+    "query": [],
+    "formats": {
+      "multipart/form-data": [
+        "warehouse",
+        "note",
+        "file",
+        "items"
+      ],
+      "application/json": [
+        "warehouse",
+        "note",
+        "file",
+        "items"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/stock_ins/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /warehouse/api/v1/stock_outs/": {
+    "query": [
+      "date_from",
+      "date_to",
+      "page",
+      "page_size",
+      "performed_by",
+      "product",
+      "reason",
+      "status",
+      "warehouse"
+    ],
+    "formats": {}
+  },
+  "POST /warehouse/api/v1/stock_outs/create/": {
+    "query": [],
+    "formats": {
+      "multipart/form-data": [
+        "warehouse",
+        "note",
+        "file",
+        "items"
+      ],
+      "application/json": [
+        "warehouse",
+        "note",
+        "file",
+        "items"
+      ]
+    }
+  },
+  "GET /warehouse/api/v1/stock_outs/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "GET /warehouse/api/v1/{id}/": {
+    "query": [],
+    "formats": {}
+  },
+  "DELETE /warehouse/api/v1/{id}/delete/": {
+    "query": [],
+    "formats": {}
+  },
+  "PATCH /warehouse/api/v1/{id}/patch/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "name",
+        "is_active"
+      ]
+    }
+  },
+  "PUT /warehouse/api/v1/{id}/update/": {
+    "query": [],
+    "formats": {
+      "application/json": [
+        "name",
+        "is_active"
+      ],
+      "application/x-www-form-urlencoded": [
+        "name",
+        "is_active"
+      ],
+      "multipart/form-data": [
+        "name",
+        "is_active"
+      ]
+    }
+  }
+}

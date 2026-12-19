@@ -1,0 +1,38 @@
+.solar-trigger { text-align: start; font-variant-numeric: tabular-nums }
+.solar-trigger[aria-expanded=true], .solar-trigger[aria-expanded=true] svg { color: var(--blue); border-color: var(--blue) }
+.modal.compact:has(.solar-picker) { --width: 420px }
+.solar-picker { --pad: clamp(12px, 4vw, 22px); font-variant-numeric: tabular-nums }
+.solar-picker > .sheet-content { gap: 12px; padding-block: 16px }
+.solar-nav {
+  display: grid; align-items: center; gap: 8px;
+  grid-template-columns: auto minmax(0, 1.25fr) minmax(0, 1fr) auto;
+}
+.solar-nav select { padding: 6px; min-height: 44px; font-weight: 650; text-align: center }
+.solar-days { width: 100%; table-layout: fixed; text-align: center; border-collapse: collapse }
+.solar-days th { background: var(--soft); font-size: 14px; font-weight: 600; color: var(--gray); padding-block: 6px }
+.solar-days th:first-child { border-radius: 0 10px 10px 0 }
+.solar-days th:last-child { border-radius: 10px 0 0 10px }
+.solar-days td { padding: 4px 1px 0 }
+.solar-days button {
+  width: 100%; max-width: 46px; height: 44px; font-size: 16px; font-weight: 570;
+  border-radius: 12px; border: 1px solid transparent;
+}
+.solar-days :is(th, td):last-child { color: var(--red) }
+.solar-days button[aria-current=date] { border-color: var(--blue); color: var(--blue); font-weight: 740 }
+.solar-days button:enabled:hover { color: var(--blue); background: var(--tint) }
+.solar-days td[aria-selected=true] button:enabled { color: white; background: var(--accent); border-color: transparent }
+.solar-days button:focus-visible { position: relative; outline-offset: 0 }
+.solar-days button:disabled { opacity: .38 }
+.solar-picker > .sheet-actions { gap: 6px }
+.solar-picker .sheet-actions .btn { padding-inline: 12px }
+@media (max-width: 380px) {
+  .solar-nav { gap: 4px }
+  .solar-nav .icon { width: 36px }
+  .solar-nav select { padding-inline: 2px }
+  .solar-picker .sheet-actions .btn { padding-inline: 7px; gap: 4px }
+}
+@media (max-height: 600px) {
+  .solar-picker > .sheet-content { padding-block: 10px; gap: 6px }
+  .solar-days button { height: 36px }
+  .solar-days td { padding-top: 2px }
+}

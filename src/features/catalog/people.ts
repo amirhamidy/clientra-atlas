@@ -1,0 +1,106 @@
+import { Users, UserRoundCog, ContactRound, Fingerprint, KeyRound } from 'lucide-react';
+import { type Catalog, type Field, text, choice, active, date, area, note } from './schema';
+const customer: Field[] = [
+  { ...text('full_name', true, 255), section: 'مشخصات مشتری' },
+  { key: 'phone_number', kind: 'tel', nullable: true, maxlength: 11, hint: 'اختیاری؛ نمونه: ۰۹۱۲۱۲۳۴۵۶۷' },
+  date('birth_date'),
+  { ...area('address'), section: 'نشانی و توضیحات' },
+  note,
+  active,
+];
+const user: Field[] = [
+  text('username', true, 150),
+  { key: 'phone_number', kind: 'tel', required: true, maxlength: 11, hint: 'شماره موبایل با ۰۹ شروع شود.' },
+  choice('type', '1 2 3', true, '2'),
+];
+export const people = {
+  customers: {
+    group: 'ارتباط با مشتری',
+    title: 'مشتریان',
+    english: 'Clients',
+    icon: Users,
+    list: 'GET /customers/api/v1/',
+    detail: 'GET /customers/api/v1/{id}/',
+    columns: ['full_name', 'phone_number', 'birth_date', 'is_active'],
+    search: true,
+    create: { op: 'POST /customers/api/v1/create/', title: 'مشتری جدید', fields: customer },
+    edit: { op: 'PATCH /customers/api/v1/{id}/partial-update/', title: 'ویرایش مشتری', fields: customer },
+    replace: { op: 'PUT /customers/api/v1/{id}/update/' },
+    remove: 'DELETE /customers/api/v1/{id}/delete/',
+  },
+  users: {
+    group: 'مدیریت',
+    title: 'کاربران',
+    english: 'People',
+    icon: UserRoundCog,
+    list: 'GET /accounts/api/v1/user/list/',
+    detail: 'GET /accounts/api/v1/user/{id}/',
+    columns: ['username', 'phone_number', 'type', 'is_active', 'created_at'],
+    create: {
+      op: 'POST /accounts/api/v1/user/create/',
+      title: 'کاربر جدید',
+      fields: [...user, { key: 'password', kind: 'password', required: true, maxlength: 128 }],
+    },
+    edit: {
+      op: 'PATCH /accounts/api/v1/user/{id}/update/',
+      title: 'ویرایش کاربر',
+      fields: [...user, active],
+    },
+    replace: { op: 'PUT /accounts/api/v1/user/{id}/update/' },
+    remove: 'DELETE /accounts/api/v1/user/{id}/delete/',
+    actions: [
+      {
+        op: 'POST /accounts/api/v1/auth/change-password/',
+        title: 'تغییر رمز عبور',
+        fields: [{ key: 'new_password', kind: 'password', required: true, min: 6 }],
+        seed: (r) => ({ user_id: r.id }),
+        confirm: 'رمز عبور این کاربر جایگزین می‌شود.',
+      },
+    ],
+  },
+  profiles: {
+    group: 'مدیریت',
+    title: 'پروفایل‌ها',
+    english: 'Profiles',
+    icon: ContactRound,
+    list: 'GET /accounts/api/v1/profile/',
+    detail: 'GET /accounts/api/v1/profile/{id}/',
+    columns: ['avatar', 'full_name', 'user', 'email', 'birth_date'],
+    replace: { op: 'PUT /accounts/api/v1/profile/{id}/update/' },
+    edit: {
+      op: 'PATCH /accounts/api/v1/profile/{id}/patch/',
+      title: 'ویرایش پروفایل',
+      multipart: true,
+      fields: [
+        text('full_name'),
+        { key: 'email', kind: 'email' },
+        date('birth_date'),
+        { key: 'avatar', kind: 'file' },
+      ],
+    },
+  },
+  permissions: {
+    group: 'مدیریت',
+    title: 'فهرست مجوزها',
+    english: 'Permissions',
+    icon: Fingerprint,
+    list: 'GET /access/api/v1/permissions/',
+    columns: ['name', 'code', 'resource', 'action'],
+  },
+  grants: {
+    group: 'مدیریت',
+    title: 'دسترسی کاربران',
+    english: 'Access',
+    icon: KeyRound,
+    list: 'GET /access/api/v1/users/{user_id}/permissions/',
+    needsUser: true,
+    columns: ['name', 'code', 'resource', 'is_active'],
+    create: {
+      op: 'POST /access/api/v1/users/{user_id}/permissions/',
+      title: 'اعطای مجوز',
+      fields: [{ key: 'permission', kind: 'lookup', source: 'permissions', required: true }],
+      confirm: 'این دسترسی به کاربر انتخابی داده می‌شود.',
+    },
+    remove: 'DELETE /access/api/v1/users/{user_id}/permissions/{permission_code}/',
+  },
+} satisfies Catalog;
